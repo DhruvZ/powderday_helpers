@@ -11,7 +11,10 @@ import tqdm
 def parallel_ssp_calc(i,df,wav,sp):
     return 1
 
-def process_deleted_sed(rtout_path,nproc = 8,imf_type=2):
+def process_deleted_sed(rtout_path,nproc = 8,imf_type=1):
+
+    # 1 is chabrier
+    # 2 is kroupa
 
     try:
         m = ModelOutput(rtout_path)
