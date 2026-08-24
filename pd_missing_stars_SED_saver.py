@@ -11,7 +11,7 @@ import tqdm
 def parallel_ssp_calc(i,df,wav,sp):
     return 1
 
-def process_deleted_sed(rtout_path,nproc = 8):
+def process_deleted_sed(rtout_path,nproc = 8,imf_type=2):
 
     try:
         m = ModelOutput(rtout_path)
@@ -31,7 +31,7 @@ def process_deleted_sed(rtout_path,nproc = 8):
     print('csv path:',pd_csv_path)
 
     sp = fsps.StellarPopulation(zcontinuous = 1)
-
+    sp.params["imf_type"] = imf_type
     removal_data = pd.read_csv(pd_csv_path)
     
     wave_fsps = []
@@ -54,7 +54,7 @@ def process_deleted_sed(rtout_path,nproc = 8):
         
         ssp_wave = ssp_wave * u.AA
         ssp_sed = (ssp_sed*u.solLum/u.AA)
-
+        #print(sp.stellar_mass)
         if(len(wave_fsps) == 0):
             wave_fsps = ssp_wave.to('um').value
             sed_fsps = (ssp_wave*ssp_sed).to('erg/s').value*star_mass[i]/sp.stellar_mass
